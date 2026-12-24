@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <windows.h> // API 사용을 위한 헤더
+#include <conio.h>
 
 void gotoxy(int x, int y) {
     COORD Pos; // 커서의 좌표를 저장하는 구조체
@@ -9,19 +10,17 @@ void gotoxy(int x, int y) {
 }
 
 
-char block_L[4][4] =
+char block_L[2][3] =
 {
-	{ 0,0,0,0 },
-	{ 0,1,0,0 },
-	{ 0,1,1,1 },
-	{ 0,0,0,0 }
+	{ 1,0,0 },
+	{ 1,1,1 },
 };
 
 void make_block(int x, int y)
 {
-		for (int j = 0; j < 4; j++)
+		for (int j = 0; j < 2; j++)
 		{
-			for (int i = 0; i < 4; i++)
+			for (int i = 0; i < 3; i++)
 			{
 				if (block_L[j][i] == 1)
 				{
@@ -41,19 +40,19 @@ void make_block(int x, int y)
 
 void delete_block(int x, int y)
 {
-	for (int j = 0; j < 4; j++)
+	for (int j = 0; j < 2; j++)
 	{
-		for (int i = 0; i < 4; i++)
+		for (int i = 0; i < 3; i++)
 		{
 			if (block_L[j][i] == 1)
 			{
 				gotoxy(i + x, j + y);
-				printf(" ");
+				printf("-");
 			}
 			else if (block_L[j][i] == 0)
 			{
 				gotoxy(i + x, j + y);
-				printf(" ");
+				printf("-");
 			}
 		}
 	}
@@ -227,16 +226,133 @@ void main()
 
 
 
-	for (int i = 0; i < 10; i++)
-	{
-		make_block(0, i);
-		Sleep(1000);
+	//for (int i = 0; i < 10; i++)
+	//{
+	//	make_block(0, i);
+	//	Sleep(1000);
 
-		delete_block(0, i);
-		make_block(0, i + 1);
-	}
+	//	delete_block(0, i);
+	//	make_block(0, i + 1);
+	//}
 	
 
-    while (1);
+
+
+	char background[22][12] =
+	{
+		{ 1,1,1,1,1,1,1,1,1,1,1,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,0,0,0,0,0,0,0,0,0,0,1 },
+		{ 1,1,1,1,1,1,1,1,1,1,1,1 }
+	};
+
+	char block_L[4][4] =
+	{
+		{ 0,0,0,0 },
+		{ 0,1,0,0 },
+		{ 0,1,1,1 },
+		{ 0,0,0,0 }
+	};
+
+	void make_background();
+	{
+		for (int j = 0; j < 22; j++)
+		{
+			for (int i = 0; i < 12; i++)
+			{
+				if (background[j][i] == 1)
+				{
+					gotoxy(i, j);
+					printf("*");
+				}
+				else if (background[j][i] == 0)
+				{
+					gotoxy(i, j);
+					printf("-");
+				}
+			}
+		}
+	}
+
+	int x = 3;
+	int y = 1;
+	int count = 0;
+
+	make_block(x, y);
+	while (1)
+	{
+		//-----------------------------------------
+		if (_kbhit())
+		{
+			char key = _getch();
+
+			if (key == 'a')
+			{
+				delete_block(x, y);
+				x--;
+				make_block(x, y);
+			}
+			else if (key == 'd')
+			{
+				delete_block(x, y);
+				x++;
+				make_block(x, y);
+			}
+			else if (key == 's')
+			{
+				delete_block(x, y);
+				y++;
+				make_block(x, y);
+			}
+			else if (key == 'w')
+			{
+				delete_block(x, y);
+				y--;
+				make_block(x, y);
+			}
+		}
+
+		//----------------------------------------------
+		if(count==30)
+		{
+			count = 0;
+
+			if(y<20)
+			{
+				delete_block(x, y);
+				y++;
+				make_block(x, y);
+			}
+			
+			
+		}
+		//----------------------------------------------
+		count++;
+		Sleep(10);
+		//----------------------------------------------
+	}
+
+	
+
+
+
 
 }
