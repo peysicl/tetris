@@ -8,6 +8,59 @@ void gotoxy(int x, int y) {
     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), Pos);
 }
 
+
+char block_L[4][4] =
+{
+	{ 0,0,0,0 },
+	{ 0,1,0,0 },
+	{ 0,1,1,1 },
+	{ 0,0,0,0 }
+};
+
+void make_block(int x, int y)
+{
+		for (int j = 0; j < 4; j++)
+		{
+			for (int i = 0; i < 4; i++)
+			{
+				if (block_L[j][i] == 1)
+				{
+					gotoxy(i + x, j + y);
+					printf("*");
+				}
+				else if (block_L[j][i] == 0)
+				{
+					gotoxy(i +x, j + y);
+					printf("-");
+				}
+			}
+		}
+}
+
+
+
+void delete_block(int x, int y)
+{
+	for (int j = 0; j < 4; j++)
+	{
+		for (int i = 0; i < 4; i++)
+		{
+			if (block_L[j][i] == 1)
+			{
+				gotoxy(i + x, j + y);
+				printf(" ");
+			}
+			else if (block_L[j][i] == 0)
+			{
+				gotoxy(i + x, j + y);
+				printf(" ");
+			}
+		}
+	}
+}
+
+
+
 void main()
 {
  //   gotoxy(0, 0); 
@@ -77,52 +130,46 @@ void main()
   //      Sleep(300);
   //  }
 
-	char block_L[4][4] =
-	{
-		{ 0,0,0,0 },
-		{ 0,1,0,0 },
-		{ 0,1,1,1 },
-		{ 0,0,0,0 }
-	};
-
-	for (int k = 0;k < 10;k++)
-	{
-		for (int j = 0; j < 4; j++)
-		{
-			for (int i = 0; i < 4; i++)
-			{
-				if (block_L[j][i] == 1)
-				{
-					gotoxy(i, j + k);
-					printf("*");
-				}
-				else if (block_L[j][i] == 0)
-				{
-					gotoxy(i, j + k);
-					printf("-");
-				}
-			}
-		}
 
 
-		Sleep(1000);
-		for (int j = 0; j < 4; j++)
-		{
-			for (int i = 0; i < 4; i++)
-			{
-				if (block_L[j][i] == 1)
-				{
-					gotoxy(i, j + k);
-					printf(" ");
-				}
-				else if (block_L[j][i] == 0)
-				{
-					gotoxy(i, j + k);
-					printf(" ");
-				}
-			}
-		}
-	}
+	//for (int k = 0;k < 10;k++)
+	//{
+	//	for (int j = 0; j < 4; j++)
+	//	{
+	//		for (int i = 0; i < 4; i++)
+	//		{
+	//			if (block_L[j][i] == 1)
+	//			{
+	//				gotoxy(i, j + k);
+	//				printf("*");
+	//			}
+	//			else if (block_L[j][i] == 0)
+	//			{
+	//				gotoxy(i, j + k);
+	//				printf("-");
+	//			}
+	//		}
+	//	}
+
+
+	//	Sleep(1000);
+	//	for (int j = 0; j < 4; j++)
+	//	{
+	//		for (int i = 0; i < 4; i++)
+	//		{
+	//			if (block_L[j][i] == 1)
+	//			{
+	//				gotoxy(i, j + k);
+	//				printf(" ");
+	//			}
+	//			else if (block_L[j][i] == 0)
+	//			{
+	//				gotoxy(i, j + k);
+	//				printf(" ");
+	//			}
+	//		}
+	//	}
+	//}
 
 
 	//for (int j = 0; j < 4; j++)
@@ -180,6 +227,15 @@ void main()
 
 
 
+	for (int i = 0; i < 10; i++)
+	{
+		make_block(0, i);
+		Sleep(1000);
+
+		delete_block(0, i);
+		make_block(0, i + 1);
+	}
+	
 
     while (1);
 
