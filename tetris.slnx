@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="tetris/tetris.vcxproj" />
+  <Project Path="tetris/tetris.vcxproj" Id="a923b3aa-71c2-4204-9b4a-e81e210a59dd" />
 </Solution>
